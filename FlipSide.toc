@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: FlipSide
+## Notes: Quest log on the left of the world map; Baganator's categories packed from the right. /flipside
+## Version: 1.0
+## IconTexture: Interface\AddOns\FlipSide\icon.tga
+## Category: |cffffb347Homebrew|r
+## OptionalDeps: Baganator, OpenMap, Leatrix_Maps
+## SavedVariables: FlipSideDB
+
+FlipSide.lua
