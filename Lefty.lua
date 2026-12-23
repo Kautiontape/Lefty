@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- FlipSide: two layouts mirrored, without touching the addons that own them.
+-- Lefty: two layouts mirrored, without touching the addons that own them.
 --
 --  * World map: the quest log sits on the LEFT of the map instead of the right.
 --    Whatever anchors Blizzard gives the quest log and the map's canvas are
@@ -9,10 +9,10 @@
 --    category sits at the far right, the next one to its left, and so on; the
 --    empty space ends up on the left. Section headers ("Equipment") stay left.
 --
--- /flipside            status
--- /flipside map|bags   turn one half on or off
--- /flipside headers    also move Baganator's section headers to the right
--- /flipside dump       print the map's anchors (also saved for debugging)
+-- /lefty            status
+-- /lefty map|bags   turn one half on or off
+-- /lefty headers    also move Baganator's section headers to the right
+-- /lefty dump       print the map's anchors (also saved for debugging)
 --------------------------------------------------------------------------------
 
 local ADDON = ...
@@ -20,7 +20,7 @@ local DEFAULTS = { map = true, bags = true, headers = false }
 local db = DEFAULTS                 -- (the saved table once ADDON_LOADED has run)
 
 local function Print(...)
-	print("|cff66ccffFlipSide|r:", ...)
+	print("|cff66ccffLefty|r:", ...)
 end
 
 --------------------------------------------------------------------------------
@@ -262,8 +262,8 @@ events:RegisterEvent("PLAYER_LOGOUT")
 events:SetScript("OnEvent", function(_, event, arg)
 	if event == "ADDON_LOADED" then
 		if arg == ADDON then
-			FlipSideDB = FlipSideDB or {}
-			db = FlipSideDB
+			LeftyDB = LeftyDB or {}
+			db = LeftyDB
 			for k, v in pairs(DEFAULTS) do if db[k] == nil then db[k] = v end end
 		elseif arg == "Blizzard_WorldMap" then
 			SetupMap()
@@ -284,8 +284,8 @@ events:SetScript("OnEvent", function(_, event, arg)
 	end
 end)
 
-SLASH_FLIPSIDE1 = "/flipside"
-SlashCmdList.FLIPSIDE = function(msg)
+SLASH_LEFTY1 = "/lefty"
+SlashCmdList.LEFTY = function(msg)
 	msg = (msg or ""):lower():match("^%s*(%S*)")
 	if msg == "map" then
 		db.map = not db.map
@@ -304,7 +304,7 @@ SlashCmdList.FLIPSIDE = function(msg)
 	end
 	local hooked = 0
 	for _ in pairs(hookedViews) do hooked = hooked + 1 end
-	Print(string.format("map %s%s, bags %s (%d views), headers %s. /flipside map | bags | headers | dump",
+	Print(string.format("map %s%s, bags %s (%d views), headers %s. /lefty map | bags | headers | dump",
 		db.map and "on" or "off", mapDone and "" or " (map not found)",
 		db.bags and "on" or "off", hooked, db.headers and "right" or "left"))
 end

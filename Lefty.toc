@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Lefty
+## Notes: Quest log on the left of the world map; Baganator's categories packed from the right. /lefty
+## Author: Kautiontape
+## Version: @project-version@
+## X-Website: https://github.com/Kautiontape/Lefty
+## IconTexture: Interface\AddOns\Lefty\icon.tga
+## Category: |cffffb347Homebrew|r
+## OptionalDeps: Baganator, OpenMap, Leatrix_Maps
+## SavedVariables: LeftyDB
+
+Lefty.lua
